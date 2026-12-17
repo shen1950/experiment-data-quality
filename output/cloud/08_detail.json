@@ -1,0 +1,121 @@
+{
+  "ok": true,
+  "data": {
+    "authMode": null,
+    "canEdit": true,
+    "canTransferOwnership": true,
+    "certified": false,
+    "certifiedAt": null,
+    "certifiedBy": null,
+    "componentBuildError": null,
+    "componentBundleUrl": null,
+    "componentCssUrl": null,
+    "componentManifest": null,
+    "componentStatus": "none",
+    "currentPublishedVersionId": "skillver_X1gbaJ2BQOTyN_i--MijkGX-",
+    "files": [
+      {
+        "name": "SKILL.md",
+        "path": "SKILL.md",
+        "type": "file"
+      },
+      {
+        "children": [
+          {
+            "name": "csv-conventions-and-exit-codes.md",
+            "path": "references/csv-conventions-and-exit-codes.md",
+            "type": "file"
+          },
+          {
+            "name": "rules.md",
+            "path": "references/rules.md",
+            "type": "file"
+          }
+        ],
+        "name": "references",
+        "path": "references",
+        "type": "directory"
+      },
+      {
+        "children": [
+          {
+            "name": "data_quality_check.py",
+            "path": "scripts/data_quality_check.py",
+            "type": "file"
+          },
+          {
+            "name": "README.md",
+            "path": "scripts/README.md",
+            "type": "file"
+          }
+        ],
+        "name": "scripts",
+        "path": "scripts",
+        "type": "directory"
+      },
+      {
+        "children": [
+          {
+            "name": "test_data_quality_check.py",
+            "path": "tests/test_data_quality_check.py",
+            "type": "file"
+          }
+        ],
+        "name": "tests",
+        "path": "tests",
+        "type": "directory"
+      },
+      {
+        "name": "LICENSE",
+        "path": "LICENSE",
+        "type": "file"
+      },
+      {
+        "name": "README.md",
+        "path": "README.md",
+        "type": "file"
+      }
+    ],
+    "manifest": {
+      "configSchema": [],
+      "description": "对实验数据 CSV（多通道/时间序列）做质量初检：用启发式规则排查缺失值与空列、离群点（IQR/MAD/z-score）、量级与单位异常、传感器饱和削顶、时间戳乱序/重复/间隔异常、多通道长度与同步性、重复行与全零段，输出中文问题清单与 JSON/Markdown 报告；当用户要求检查实验数据、传感器 CSV 的数据质量、完整性、预处理前体检时使用。不触发于替代领域专家对异常数据的最终判定、数据清洗与修复本身、统计建模或机器学习调参、非 CSV 格式（Excel/图片/数据库）的直接检查。",
+      "l0": "对实验数据 CSV（多通道/时间序列）做质量初检：用启发式规则排查缺失值与空列、离群点（IQR/MAD/z-score）、量级与单位异常、传感器饱和削顶、时间戳乱序/重复/间隔异常、多通道长度与同步性、重复行与全零段，输出中文问题清单与 JSON/Markdown 报告；当用户要求检查实验数据、传感器 CSV 的数据质量、完整性、预处理前体检时使用。不触发于替代领域专家对异常数据的最终判定、数据清洗与修复本身、统计建模或机器学习调参、非 CSV 格式（Excel/图片/数据库）的直接检查。",
+      "l1": "对实验数据 CSV（多通道/时间序列）做质量初检：用启发式规则排查缺失值与空列、离群点（IQR/MAD/z-score）、量级与单位异常、传感器饱和削顶、时间戳乱序/重复/间隔异常、多通道长度与同步性、重复行与全零段，输出中文问题清单与 JSON/Markdown 报告；当用户要求检查实验数据、传感器 CSV 的数据质量、完整性、预处理前体检时使用。不触发于替代领域专家对异常数据的最终判定、数据清洗与修复本身、统计建模或机器学习调参、非 CSV 格式（Excel/图片/数据库）的直接检查。",
+      "name": "experiment-data-quality",
+      "permissions": [],
+      "type": "local",
+      "version": "1.0.0"
+    },
+    "owner": {
+      "displayName": "Reinforcement-Learning",
+      "kind": "user",
+      "userId": "4804434"
+    },
+    "presentation": {
+      "descriptionZh": null,
+      "nameZh": null
+    },
+    "scixVisible": false,
+    "source": "upload",
+    "stableSkillId": 2583,
+    "versioningState": "ready"
+  },
+  "notice": {
+    "billing": {
+      "balance": {
+        "amount": "0.00",
+        "currency": "CNY"
+      },
+      "sufficient": false
+    }
+  },
+  "meta": {
+    "request_id": "0c481e75-4cef-4891-ad7b-04c0737d6f4e",
+    "cli_version": "3.2.0",
+    "cli_commit": "0f75930f24ecb6f4ab4f74e9759e0b37f085a6ad",
+    "cli_modified": false,
+    "command": "bohr skills detail",
+    "duration_ms": 448,
+    "timestamp": 1797533081
+  }
+}

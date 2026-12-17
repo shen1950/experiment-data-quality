@@ -1,0 +1,52 @@
+{
+  "ok": true,
+  "data": {
+    "items": [
+      {
+        "baselineVersionId": null,
+        "checksum": "9536a041feeafa324a6110356353c3c4a229a869d5ad4dbfd848b3cdc3ff96e6",
+        "checksumAlgorithm": "sha256-v1",
+        "id": "skillver_X1gbaJ2BQOTyN_i--MijkGX-",
+        "legacyVersionLabel": "1.0.0",
+        "publishedAt": "2026-12-17T18:44:34.241Z",
+        "releaseNotes": null,
+        "skillId": 2583,
+        "versionNumber": 1
+      }
+    ],
+    "nextBeforeVersionNumber": null,
+    "pagination": {
+      "page_size": 50,
+      "has_more": false,
+      "next_token": ""
+    },
+    "skill": {
+      "currentPublishedVersionId": "skillver_X1gbaJ2BQOTyN_i--MijkGX-",
+      "description": "对实验数据 CSV（多通道/时间序列）做质量初检：用启发式规则排查缺失值与空列、离群点（IQR/MAD/z-score）、量级与单位异常、传感器饱和削顶、时间戳乱序/重复/间隔异常、多通道长度与同步性、重复行与全零段，输出中文问题清单与 JSON/Markdown 报告；当用户要求检查实验数据、传感器 CSV 的数据质量、完整性、预处理前体检时使用。不触发于替代领域专家对异常数据的最终判定、数据清洗与修复本身、统计建模或机器学习调参、非 CSV 格式（Excel/图片/数据库）的直接检查。",
+      "descriptionZh": null,
+      "id": 2583,
+      "name": "experiment-data-quality",
+      "nameZh": null,
+      "versioningState": "ready",
+      "visibility": "public"
+    }
+  },
+  "notice": {
+    "billing": {
+      "balance": {
+        "amount": "0.00",
+        "currency": "CNY"
+      },
+      "sufficient": false
+    }
+  },
+  "meta": {
+    "request_id": "d29ee97b-7a24-42b8-a8d3-a08e078627c5",
+    "cli_version": "3.2.0",
+    "cli_commit": "0f75930f24ecb6f4ab4f74e9759e0b37f085a6ad",
+    "cli_modified": false,
+    "command": "bohr skills versions list",
+    "duration_ms": 250,
+    "timestamp": 1797533082
+  }
+}

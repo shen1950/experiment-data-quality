@@ -1,0 +1,5 @@
+{
+  "name": "experiment-data-quality",
+  "keep_in_root": ["SKILL.md"],
+  "note": "SKILL.md 是玻尔 Skill 扫描入口，必须保留在项目根，不是散落文件。"
+}

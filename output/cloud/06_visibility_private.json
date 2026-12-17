@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "data": {
+    "name": "experiment-data-quality",
+    "visibility": "private"
+  },
+  "notice": {
+    "billing": {
+      "balance": {
+        "amount": "0.00",
+        "currency": "CNY"
+      },
+      "sufficient": false
+    }
+  },
+  "meta": {
+    "request_id": "95a767b6-2d95-4812-a440-2db1030a08c3",
+    "cli_version": "3.2.0",
+    "cli_commit": "0f75930f24ecb6f4ab4f74e9759e0b37f085a6ad",
+    "cli_modified": false,
+    "command": "bohr skills visibility",
+    "duration_ms": 275,
+    "timestamp": 1797533077
+  }
+}

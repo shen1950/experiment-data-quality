@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "data": {
+    "draftRevision": 1,
+    "id": 2583,
+    "name": "experiment-data-quality",
+    "status": "drafted"
+  },
+  "notice": {
+    "billing": {
+      "balance": {
+        "amount": "0.00",
+        "currency": "CNY"
+      },
+      "sufficient": false
+    }
+  },
+  "meta": {
+    "request_id": "77cff109-fe62-4336-b404-e9a29f1de6f3",
+    "cli_version": "3.2.0",
+    "cli_commit": "0f75930f24ecb6f4ab4f74e9759e0b37f085a6ad",
+    "cli_modified": false,
+    "command": "bohr skills commit",
+    "duration_ms": 1020,
+    "timestamp": 1797533064
+  }
+}

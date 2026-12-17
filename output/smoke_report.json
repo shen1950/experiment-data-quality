@@ -1,0 +1,227 @@
+{
+  "schema": "experiment-data-quality.report",
+  "schema_version": "1.0",
+  "tool": {
+    "name": "experiment-data-quality",
+    "version": "1.0.0"
+  },
+  "generated_at": "2026-12-17T18:44:10Z",
+  "parameters": {
+    "time_col": null,
+    "fs": 10.0,
+    "outlier_method": "all",
+    "iqr_k": 1.5,
+    "mad_z": 3.5,
+    "z_thresh": 3.0,
+    "min_outlier_samples": 8,
+    "missing_error_ratio": 0.5,
+    "zero_run": 5,
+    "clip_min_repeat": 5,
+    "clip_min_ratio": 0.05,
+    "gap_factor": 3.0,
+    "interval_tol": 0.2,
+    "decade_jump_factor": 10.0,
+    "shift_block": 10,
+    "nonnegative_cols": [],
+    "check_correlation": false,
+    "corr_thresh": 0.999,
+    "corr_min_samples": 20,
+    "max_rows": 100000,
+    "fail_on": "error"
+  },
+  "summary": {
+    "files": 1,
+    "rows": 60,
+    "columns": 3,
+    "findings": {
+      "error": 0,
+      "warn": 4,
+      "info": 0,
+      "total": 4
+    },
+    "verdict": "attention",
+    "verdict_cn": "需关注（仅 warn/info 级启发式提示，需人工确认）",
+    "conclusion": "需关注（仅 warn/info 级启发式提示，需人工确认）：共 4 条启发式提示（error 0 / warn 4 / info 0）。本结果为规则初筛，不构成数据有效性判决，请逐条人工确认。"
+  },
+  "files": [
+    {
+      "path": "_scratch/smoke.csv",
+      "row_count": 60,
+      "raw_row_count": 60,
+      "truncated": false,
+      "column_count": 3,
+      "columns": [
+        {
+          "name": "time",
+          "non_missing": 60,
+          "missing": 0,
+          "numeric": true,
+          "is_time_column": true,
+          "min": 0.0,
+          "max": 5.9,
+          "mean": 2.95,
+          "column_kind": "time"
+        },
+        {
+          "name": "voltage_v",
+          "non_missing": 60,
+          "missing": 0,
+          "numeric": true,
+          "is_time_column": false,
+          "min": 0.99,
+          "max": 99.0,
+          "mean": 2.633555,
+          "column_kind": "numeric"
+        },
+        {
+          "name": "bad_const",
+          "non_missing": 60,
+          "missing": 0,
+          "numeric": true,
+          "is_time_column": false,
+          "min": 5.0,
+          "max": 5.0,
+          "mean": 5.0,
+          "column_kind": "numeric"
+        }
+      ],
+      "numeric_channels": [
+        "voltage_v",
+        "bad_const"
+      ],
+      "time_column": "time",
+      "time_info": {
+        "expected_interval": 0.1,
+        "inferred": false,
+        "sampling_rate_hz": 10.0,
+        "start": 0.0,
+        "end": 5.9
+      }
+    }
+  ],
+  "findings": [
+    {
+      "rule_id": "COL_CONSTANT",
+      "severity": "warn",
+      "category": "magnitude",
+      "file": "_scratch/smoke.csv",
+      "column": "bad_const",
+      "rows": "1-60",
+      "row_count": 60,
+      "message": "整列恒定为 5（60 个有效值全部相同）。",
+      "suggestion": "确认传感器/通道是否工作、变量是否真的不变；若为占位符或单位换算错误请修正或删除该列。",
+      "heuristic": true,
+      "detail": {
+        "value": 5.0,
+        "count": 60
+      }
+    },
+    {
+      "rule_id": "OUTLIER_IQR",
+      "severity": "warn",
+      "category": "outlier",
+      "file": "_scratch/smoke.csv",
+      "column": "voltage_v",
+      "rows": "31",
+      "row_count": 1,
+      "message": "IQR 法（k=1.5）标出 1 个疑似离群值：Q1=0.99285，Q3=1.00745，正常范围 [0.97095, 1.02935]；示例：第31行=99。",
+      "suggestion": "先核对原始记录与实验事件；若为真实极端响应请保留，若为录入/测量错误再修正或标注剔除。",
+      "heuristic": true,
+      "detail": {
+        "q1": 0.99285,
+        "q3": 1.00745,
+        "lo": 0.9709500000000001,
+        "hi": 1.02935,
+        "k": 1.5,
+        "values": [
+          99.0
+        ]
+      }
+    },
+    {
+      "rule_id": "OUTLIER_MAD",
+      "severity": "warn",
+      "category": "outlier",
+      "file": "_scratch/smoke.csv",
+      "column": "voltage_v",
+      "rows": "31",
+      "row_count": 1,
+      "message": "MAD 法（阈值 3.5）标出 1 个疑似离群值：中位数=1.0013，MAD=0.0073；示例：第31行=99。",
+      "suggestion": "MAD 对极端值更稳健；请结合实验记录确认这些点是真实变化还是异常。",
+      "heuristic": true,
+      "detail": {
+        "median": 1.0013,
+        "mad": 0.007299999999999973,
+        "threshold": 3.5,
+        "values": [
+          99.0
+        ]
+      }
+    },
+    {
+      "rule_id": "OUTLIER_Z",
+      "severity": "warn",
+      "category": "outlier",
+      "file": "_scratch/smoke.csv",
+      "column": "voltage_v",
+      "rows": "31",
+      "row_count": 1,
+      "message": "z-score 法（阈值 3）标出 1 个疑似离群值：均值=2.63355，标准差=12.6517；示例：第31行=99。",
+      "suggestion": "z-score 受样本量影响大，小样本已自动提高阈值；请人工确认是否为真实极端值。",
+      "heuristic": true,
+      "detail": {
+        "mean": 2.633555,
+        "std": 12.65171856002883,
+        "threshold": 3.0,
+        "values": [
+          99.0
+        ]
+      }
+    }
+  ],
+  "by_column": {
+    "_scratch/smoke.csv": {
+      "voltage_v": {
+        "error": 0,
+        "warn": 3,
+        "info": 0
+      },
+      "bad_const": {
+        "error": 0,
+        "warn": 1,
+        "info": 0
+      }
+    }
+  },
+  "by_rule": {
+    "COL_CONSTANT": {
+      "count": 1,
+      "error": 0,
+      "warn": 1,
+      "info": 0,
+      "title": "整列恒定"
+    },
+    "OUTLIER_IQR": {
+      "count": 1,
+      "error": 0,
+      "warn": 1,
+      "info": 0,
+      "title": "IQR 离群点"
+    },
+    "OUTLIER_MAD": {
+      "count": 1,
+      "error": 0,
+      "warn": 1,
+      "info": 0,
+      "title": "MAD 离群点"
+    },
+    "OUTLIER_Z": {
+      "count": 1,
+      "error": 0,
+      "warn": 1,
+      "info": 0,
+      "title": "z-score 离群点"
+    }
+  },
+  "disclaimer": "所有检查均为启发式初筛，可能漏报或误报；任何结论都需结合实验记录人工确认。"
+}
